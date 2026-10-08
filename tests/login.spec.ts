@@ -11,5 +11,5 @@ test('Login Test',async({page})=>{
     await expect(page).toHaveTitle('Swag Labs');
     
     // we can try to get the total number of images so that , we can ensure capturing some of the input from the main page
-
+//Location or path of an element used to identify its location.
 })
