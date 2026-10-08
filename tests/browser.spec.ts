@@ -12,10 +12,7 @@ test("Login with browser",async({})=>{
 
     await page1.goto("http://google.com/");
     await page1.locator("#logo").isVisible();
-   console.log(
-    await page1.locator("#logo").inputValue()
-   );
-
+    await expect(page1.getByText("AI Mode")).toBeVisible();
 })    
 //using context fixture
 
