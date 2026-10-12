@@ -1,0 +1,14 @@
+The priority to pick the locators are as follows
+1. getByRole
+
+2.getByText
+	
+3.getByLabel
+	
+4.getByPlaceHolder
+	
+5.getByTestId
+
+6.Css Selector
+
+7.Xpath selector
