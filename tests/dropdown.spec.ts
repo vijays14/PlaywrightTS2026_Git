@@ -8,6 +8,7 @@ await page.goto('https://vinothqaacademy.com/demo-site/');
 const countrycount = await page.locator('select').filter({has:page.locator('option')}).count();
 console.log(countrycount);
 
+
 const selectdropdown = page.locator('select');
 const totalselectdropdown = await selectdropdown.count();
 console.log("Total Select dropdowns from the Page : ",totalselectdropdown);
@@ -16,6 +17,9 @@ const countriesdropdown =  page.locator('select').nth(0).locator('option');
 const totalCountries = await countriesdropdown.count();
 console.log("Total Countries in drop down: ",totalCountries)
 
+//Gemini option
+const totalOptions = await page.locator('#vfb-13-country option').count();
+console.log(totalOptions);
 
 //There are three ways to select the value from the drop down. either by value or label or index as explained below
 //Select By Value
