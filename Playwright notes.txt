@@ -60,6 +60,30 @@ text=''
 # to find the element by XPath
 //abbr[text()='15']
 
+//To use the get the tag inside the class the following description will help
+The selector .todo-list li is valid because it uses a descendant combinator (represented by the space between .todo-list and li). 
+It tells the browser to look for a specific relationship in your HTML.
+
+Here is how the browser breaks it down step-by-step:
+
+1. The Dot (.) Means "Class"
+In CSS syntax, a period at the beginning of a word (like .todo-list) tells the browser: "Look for an HTML element that has this 
+exact class name."
+
+In your HTML, it finds: <ul class="todo-list">
+2. The Space Means "Descendant" (Inside Of)
+The space between .todo-list and li acts as a rule saying: 
+"Now, look inside that element and find all matching children or grandchildren elements."
+
+3. The li Means "List Item Tag"
+This tells the browser to look specifically for <li> tags residing inside that container.
+
+Putting It All Together
+When the browser reads .todo-list li, it translates it to:
+
+"Find every <li> element that lives inside a parent element with the class todo-list."
+Because your HTML has multiple <li> tags nested right inside <ul class="todo-list">, 
+the browser successfully finds and matches all of them
 
 
 Important action methods
