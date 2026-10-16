@@ -45,6 +45,9 @@ for(let i =0; i< totalcountries; i++)
 {
     const countryName =await countries.nth(i).textContent();
     //console.log(countryName);
+
+    // the ? is used as optional Parameter. the trim () is to cut off the extra spaces. the optional parameter helps when there is a undefined
+    // or empty or null value, the trim will not act upon these values.
     console.log(`Index ${i}: ${countryName?.trim()}`);
 }
 
