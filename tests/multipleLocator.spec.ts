@@ -29,11 +29,14 @@ test('Demonstrate Multiple Locator matches',async({page})=>{
     //Multiple Locator Result Example
 
     //1. Locator Matching multiple Elements
-     const todoInput = page.locator('.todo-list');
-     console.log("Matching items : ",await todoInput.count());
+     const todoInput = page.locator('.todo-list li');
+     console.log("Number of Matching to-do items : ", await todoInput.count());
 
-
-
-
+    // --------------------------------------------------
+    // 2. COUNT()
+    // --------------------------------------------------
+const todo_count = await todoInput.count()
+expect(todo_count).toBe(4);
+console.log("Total to-dos : ",todo_count);
 
 });
