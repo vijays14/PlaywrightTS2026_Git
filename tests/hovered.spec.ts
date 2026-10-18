@@ -19,7 +19,7 @@ await expect(page.getByText('Practice Automation').last()).toBeVisible();
     
 //Repeating steps 2 to 4 for different menu options
 
-await page.locator('#menu-item-14046').getByText('Free Complete QA Video Courses').hover();
+await page.locator('#menu-item-14046').getByText('Free Complete QA Video Courses').hover(); // not finding the elemnet
 await expect(page.locator('#menu-item-14117 a')).toBeVisible();
 await page.locator('#menu-item-14117 a').click();
 await expect(page.getByTitle('🥒 Cucumber BDD Framework Full Course for Beginners')).toBeVisible();
