@@ -10,6 +10,7 @@ await page.locator('#password').fill('secret_sauce');
 await page.locator('#login-button').click();
 
 //validate page heading - incorrect assertion to make it fail
+//As we have soft Assertion the failed assertion will be recorded and move on to the rest of the line of Code.
 await expect.soft(page.locator('.title')).toHaveText('Productssss');
 
 //validate product name - correct assertion to make it pass.
