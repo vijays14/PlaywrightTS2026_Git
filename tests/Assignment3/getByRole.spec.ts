@@ -13,17 +13,31 @@ test("Testcase for getByRole() method", async({page}) => {
 
     await page.goto('https://www.playwrightautomation.com/practice.html')
 
-    //getbyRole - Button
+    //1. getbyRole - Button
     await page.getByRole('button',{name:"Show Element",exact:true}).click();
     //verify clicking show element button results in Target state: visible, a text box visible and show element clicked msg
-     // checking texxt box
+     // checking text box
      await expect(page.getByPlaceholder('I disappear when you click Hide')).toBeVisible();
 
      //Asserting Target state: visible message appears
-     await expect(page.getByText('Target state:')).toHaveValue('visible');
+     await expect(page.getByTestId('showhide-state')).toHaveText('visible');
      
      //Asserting confirmation message - Show Element clicked — the target is now visible.
-        await expect(page.getByRole('paragraph', { name: 'Show Element clicked — the target is now visible.' })).toBeVisible();
+        await expect(page.locator('#showhide-log')).toHaveText('Show Element clicked — the target is already visible, so nothing changed.');
 
+    //2.getByRole - checkbox
+    const SundayCheck = page.getByRole('checkbox',{name:'Sunday',exact:true});
+    await SundayCheck.check();
+
+    await expect(SundayCheck).toBeChecked();
+
+    //Trying another checkbox is checked,unchecked and a
+    const tableCheckbox = page.getByTestId('music-row-6').getByRole('checkbox')
+    await expect(tableCheckbox).not.toBeChecked();
+
+    //now check the check box inside the table with value Shakira and validate whether its checked now
+    await tableCheckbox.check();
+
+    await expect(tableCheckbox).toBeChecked();
 
 })
