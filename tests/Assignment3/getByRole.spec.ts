@@ -23,7 +23,7 @@ test("Testcase for getByRole() method", async({page}) => {
      await expect(page.getByText('Target state:')).toHaveValue('visible');
      
      //Asserting confirmation message - Show Element clicked — the target is now visible.
-     await (expect page.getByRole('paragraph'))
+        await expect(page.getByRole('paragraph', { name: 'Show Element clicked — the target is now visible.' })).toBeVisible();
 
 
 })
