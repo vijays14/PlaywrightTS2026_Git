@@ -7,5 +7,5 @@ test('Assertion tohaveText', async ({ page }) => {
     await expect(page.locator('#btn-submit-text-inputs')).toHaveText('Submit');
    // Assertion to verify element contain partial text
     await expect(page.locator('#btn-reset-text-inputs')).toHaveText(/Res/); // this regex -- /Res/ to find using the partial text
-    await expect(page.locator('#btn-reset-text-inputs')).toHaveText(/reset/i); // this regex -- i --> to ignore the casesensitivity
+    await expect(page.locator('#btn-reset-text-inputs')).toHaveText(/reset/i); // this regex - i-> to ignore the case sensitivity-case insensitivity
 });
