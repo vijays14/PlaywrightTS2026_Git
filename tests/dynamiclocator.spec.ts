@@ -4,5 +4,10 @@ test('Handle dynamic content', async ({ page }) => {
         'https://the-internet.herokuapp.com/dynamic_content'
 	);
 	// Verify that dynamic content is present
-	await expect(page.locator('.large-10 columns')).toBeVisible();
+	const dynamicText = page.locator('.large-10');
+	await expect(dynamicText.last()).toBeVisible();
+	//Each time this text will be different as this is a dynamic element
+	console.log("Print the dynamic text :",await (dynamicText.last()).textContent());
+
+
 });
