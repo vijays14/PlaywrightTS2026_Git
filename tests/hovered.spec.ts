@@ -20,10 +20,11 @@ await expect(page.getByText('Practice Automation').last()).toBeVisible();
 //Repeating steps 2 to 4 for different menu options
 
 await page.getByText('Free Complete QA Video Courses').last().hover();
-await expect(page.locator('.sub-menu ul')).toBeVisible();
-await page.locator('#menu-item-6373').getByText('Registration FormTransaction').click();
-await expect(page.getByTitle('🥒 Cucumber BDD Framework Full Course for Beginners')).toBeVisible();
-const Subtitle = await page.getByText('header p.subtitle').textContent();
+await expect(page.getByRole('link', { name: 'Cucumber BDD Framework' })).toBeVisible();
+await page.getByRole('link', { name: 'Cucumber BDD Framework' }).click();
+
+await expect(page.getByRole('heading',{name:'🥒 Cucumber BDD Framework Full Course for Beginners'})).toBeVisible();
+const Subtitle = await page.getByText('.header p.subtitle').textContent();
 console.log(Subtitle);
 
 
