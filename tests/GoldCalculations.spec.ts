@@ -10,11 +10,11 @@ has : page.getByRole('columnheader',{
 name: 'GOLD',
 exact:true
 })
-}).first();
+}).first()
 
 
-const Goldcell =await table1.locator('tbody tr td:nth-child(3)');
-console.log("GOLD CELL - ",Goldcell.count());
+const Goldcell = table1.locator('tbody tr td:nth-child(3)').allTextContents();
+console.log("GOLD CELL - ",  Goldcell.count());
 
 const GoldValue = await Goldcell.allTextContents();
 
