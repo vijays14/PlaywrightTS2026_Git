@@ -10,10 +10,11 @@ test('Mouse Hover and selecting an element from the menu example', async ({ page
     //1. Navigating to the page
     await page.goto('https://vinothqaacademy.com/demo-site/');
 
-    // Hovering to the demo sites menu by hovering
-await page.getByText('Demo Sites', { exact: true }).last().hover();
+    // Hovering to the demo sites menu 
+    const demoSite = page.getByText('Demo Sites', { exact: true }).last();
+await demoSite.hover();
 
-//selecting the practice automation option and asserting that the option it visible and printing the same
+//selecting the practice automation option and asserting that the option is visible and printing the same
 await expect(page.getByText('Practice Automation').last()).toBeVisible();
  console.log(await page.getByText('Practice Automation').last().textContent());
     
@@ -27,19 +28,15 @@ const Subtitle = await page.locator('header .subtitle').textContent(); // or pag
 console.log(Subtitle);
 
 //trying a different option from the demo sites menu and picking xpath demo page, then picking a table column data and its respective value
-await page.getByText('Demo Sites', { exact: true }).last().hover();
-await expect(page.getByRole('link',{name:'XPath Demo Page'}).last()).toBeVisible();
-await page.getByRole('link',{name:'XPath Demo Page',exact:true}).last().hover();
-await page.getByRole('link',{name:'XPath Demo Page',exact:true}).last().click({force:true});
+
+await demoSite.hover();
+const XpathDemo = page.getByRole('link',{name:'XPath Demo Page'}).last();
+await expect(XpathDemo).toBeVisible();
+await XpathDemo.click({force:true});
 
 //Navigating to the x-path demo page and validating the title on the page
 await expect(page.getByRole('heading',{name:'XPath Axes Practice Lab'})).toBeVisible();
-
-//Now verify a value in the table - Recent Transactions
-await page.locator('#txnTable').isVisible();
-const row1 = page.locator('tr:has-text("T1001")');
-//getting all the values of the row of transaction id 1
-const row1Values = row1.locator('td').allTextContents();
-console.log(row1Values);
+const XpathInstruction = await page.locator('.note').last().textContent();
+console.log(XpathInstruction);
 
 });
