@@ -53,3 +53,26 @@ console.log("Total Medals given : ",totalMedals);
 
     
 })
+
+//calculating total medals of USA and compare with the total medal column values
+test('USA Total Medals and comparing with total medal column',async({page}) =>{
+
+    const USARowValues =await page.locator('tbody tr')
+    .filter({hasText:'USA'})
+    .first()
+    .locator('td')
+    .allTextContents();
+    console.log(USARowValues);
+const TotalMedalsUSA = Number(USARowValues[5].trim());
+    let calculatedMedals:number = 0;
+
+    calculatedMedals = Number(USARowValues[2].trim())+Number(USARowValues[3].trim())+Number(USARowValues[4].trim());
+
+    
+    console.log("TOtal Medals for USA : ",TotalMedalsUSA);
+    console.log("USA Medal count : ", calculatedMedals);
+expect(calculatedMedals).toBe(TotalMedalsUSA);
+
+
+        
+})
