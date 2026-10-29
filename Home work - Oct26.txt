@@ -1,3 +1,11 @@
+Homework - OCT 28
+
+go to page https://www.qapractice.com/practice-forms
+
+do the validation for all the application validation messages.
+
+===================================================
+
 Home work - Oct26
 
 try to find out the total gold  
