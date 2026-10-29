@@ -1,4 +1,9 @@
 /*
+1. Native Browser Validation Message
+--> its a tooltip dynamically generated when the field value is not in the required format like mail@work.com
+in that case evaluate(element: HTMLInputElement) will be used to find the dynamically generated tooltip
+
+2. 
 https://rahulshettyacademy.com/client
 srtestautomation5@gmail.com
 Pass@123
@@ -124,3 +129,4 @@ The priority to pick the locators are as follows
 6.Css Selector
 7.Xpath selector
 */
+
