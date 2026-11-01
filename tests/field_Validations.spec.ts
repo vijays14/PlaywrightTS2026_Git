@@ -1,9 +1,12 @@
 import{test,expect} from '@playwright/test';
 
+test.beforeEach('Opening the webform page',async({page})=>{
+     await page.goto('https://www.qapractice.com/practice-forms');
+
+})
 //1.Field validation for all the fields in the webform  - by submitting no values
 test('Submit the webform Empty and validate the fields',async({page}) =>{
-    await page.goto('https://www.qapractice.com/practice-forms');
-
+   
     // Click submit on the form without entering any values
     await page.getByTestId('forms-submit').click();
 
@@ -32,7 +35,28 @@ for(const field of fieldValidations){
     .locator('small.text-danger.form-text');
     await expect(errorValidation).toHaveText(field.error);
 }
+})
     
-//2. Entering incorrect values in each field and Asserting the validation messages
+//2. Entering incorrect date format in Date of Joining and asserting the validation message
+test('Validating Date of Joining date format',async({page})=>{
+//selecting a country from the drop down
+
+await page.locator('[data-testid="forms-country"]').selectOption('Australia');
+await expect(page.locator('[data-testid="forms-country"]')).toHaveValue('Australia');
+
+//Selecting Title from the drop down
+await page.locator('[data-testid="forms-title"]').selectOption('Prof.');
+await expect(page.locator('[data-testid="forms-title"]')).toHaveValue('Prof.');
+
+//Filling first name, Last Name
+await page.locator('[data-testid="forms-first-name"]').fill('OZ');
+await expect(page.locator('[data-testid="forms-first-name"]')).toHaveValue('OZ');
+
+await page.locator('[data-testid="forms-last-name"]').fill('G');
+await expect(page.locator('[data-testid="forms-last-name"]')).toHaveValue('G');
+
+//Choose the date of Birth 
 
 })
+
+
