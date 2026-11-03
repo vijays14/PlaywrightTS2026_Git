@@ -37,7 +37,7 @@ for(const field of fieldValidations){
 }
 })
     
-//2. Entering incorrect date format in Date of Joining and asserting the validation message
+//2. Entering incorrect date format in Date of Joining , invalid email format and asserting the validation messages
 test('Validating Date of Joining date format',async({page})=>{
 //selecting a country from the drop down
 
@@ -56,6 +56,38 @@ await page.locator('[data-testid="forms-last-name"]').fill('G');
 await expect(page.locator('[data-testid="forms-last-name"]')).toHaveValue('G');
 
 //Choose the date of Birth 
+await page.locator('[data-testid="forms-dob"]').fill('1978-02-25');
+await expect(page.locator('[data-testid="forms-dob"]')).toHaveValue('1978-02-25');
+
+//fill the email address - invalid format
+await page.locator('[data-testid="forms-email"]').fill('ozg@mailin');
+await expect(page.locator('[data-testid="forms-email"]')).toHaveValue('ozg@mailin');
+
+//Enter Phone number
+await page.locator('[data-testid="forms-phone-code"]').selectOption('+86');
+await expect(page.locator('[data-testid="forms-phone-code"]')).toHaveValue('+86');
+await page.locator('[data-testid="forms-phone-number"]').fill('923929002');
+await expect(page.locator('[data-testid="forms-phone-number"]')).toHaveValue('923929002');
+
+//picking the preferred communication - radio button
+await page.locator('[data-testid="forms-comm-phone"]').check();
+await expect(page.locator('[data-testid="forms-comm-phone"]')).toBeChecked();
+
+//Date of Joining - entering invalid format and validate the message
+await page.locator('[data-testid="forms-doj"]').fill('1978-02-25');
+await expect(page.locator('[data-testid="forms-doj"]')).toHaveValue('1978-02-25');
+
+await page.getByRole('button',{name:'Submit'}).click();
+
+const DOJMsg = page.locator('div.mb-3')
+   .filter({hasText:'Date of Joining (dd/mm/yyyy)'})
+    .locator('small.text-danger.form-text');
+    await expect(DOJMsg).toHaveText('Date of Joining format should be dd/mm/yyyy');
+
+    const emailMsg = page.locator('div.mb-3')
+   .filter({hasText:'Email Address'})
+    .locator('small.text-danger.form-text');
+    await expect(emailMsg).toHaveText('Invalid Email Address');
 
 })
 
