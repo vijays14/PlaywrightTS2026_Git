@@ -10,7 +10,7 @@ test('Mouse Scrollinto View if Needed',async({page}) =>{
     3. Verify if the element is visible
 */
     //Locate the element
-    const element =  page.getByText('Drag & Drop',{exact:true});
+    const element =  page.getByText('Single Random Window',{exact:true});
 
     //scroll to the element if needed
     await element.scrollIntoViewIfNeeded();
