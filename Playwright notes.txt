@@ -1,4 +1,10 @@
 /*
+File upload - setInputFiles - options - Abort
+  const controller = new AbortController();
+    const uploadPromise = page.locator('#upload').setInputFiles('test-data/sample.txt',{signal:controller.signal});
+
+    const filepath = Path2D.
+
 1. Native Browser Validation Message
 --> its a tooltip dynamically generated when the field value is not in the required format like mail@work.com
 in that case evaluate(element: HTMLInputElement) will be used to find the dynamically generated tooltip
@@ -129,4 +135,7 @@ The priority to pick the locators are as follows
 6.Css Selector
 7.Xpath selector
 */
+
+
+Error: A snapshot doesn't exist at C:\Users\vijay\Documents\PlaywrightTS2026\tests\fileupload_single.spec.ts-snapshots\Upload-a-single-file-1-chromium-win32.png, writing actual.
 

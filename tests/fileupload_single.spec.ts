@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import path from 'path';
 
 test('Upload a single file', async ({ page }) => {
   await page.goto(
@@ -9,18 +10,18 @@ test('Upload a single file', async ({ page }) => {
   const fileInput = page.locator('input[type="file"]').nth(0);
 
   await fileInput.setInputFiles({
-    name: 'sample.txt',
+    name: 'samplefileupload.txt',
     mimeType: 'text/plain',
-    buffer: Buffer.from('This is a sample file for testing.')
+    buffer: Buffer.from('This is a sample file for testing. Its created on the fly and uploaded to the website')
   });
 
   // Verify that the selected filename appears on the page
-  await expect(page.getByText(/Selected File:/))
-    .toContainText('sample.txt');
+  await page.getByText(/Selected File:/).screenshot({path: 'screenshots/upload.png'});
+  await expect(page.getByText(/Selected File:/)).toContainText('samplefileupload.txt');
 
-    const controller = new AbortController();
-    const uploadPromise = page.locator('#upload').setInputFiles('test-data/sample.txt',{signal:controller.signal});
+  
 
-    const filepath = p2D.resolve
+    const filepath = path.resolve()
+
 });
 
