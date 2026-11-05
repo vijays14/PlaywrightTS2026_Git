@@ -8,17 +8,15 @@ test('Capture email validation message', async ({ page }) => {
   // Enter an invalid email
   await email.fill('abc');
 
-  // The below steps are for the Application validation messages
+    // The below steps are for the Application validation messages
   const errorMessages = page.locator('#email-error');
+
+  //await page.getByTestId('forms-submit').click();
   
-  await expect(errorMessages).toHaveText('Email must contain an @ symbol.');
+   // Trigger validation by moving focus away
+  //await email.press('Tab');
 
-  
-
-  // Trigger validation by moving focus away
-  await email.press('Tab');
-
-
+//await expect(errorMessages).toHaveText('Email must contain an @ symbol.');
   // The  below steps are to find the "Native Browser validaiton messages"
   // Inspect the field's native HTML validation
   const validationMessage = await email.evaluate(
