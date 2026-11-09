@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 
-test('Travel form - an iframe',async({page})=>{
+test('Travel form an iframe inside iframe - nested iframes',async({page})=>{
 
     await page.goto('https://playwrightautomation.com/practice.html#section-frame-single');
 
