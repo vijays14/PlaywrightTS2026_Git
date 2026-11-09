@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('Fill payment details inside an iframe', async ({ page }) => {
   await page.goto(
-    'https://playwrightautomation.com/practice.html#section-frame-single'
+    'https://playwrightautomation.com/practice.html#section-frame-advanced'
   );
 
   const paymentFrame = page.frameLocator(
