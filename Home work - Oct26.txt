@@ -11,3 +11,23 @@ Home work - NOV 05
 find the iframe and work on those elements and try to perform some actions on the iframe
 
 
+
+
+
+Student practice assignment
+Using the same Frames & Embedded Content practice page, 
+
+complete these tasks:
+Print the total number of frames on the page.
+Print each frame's URL and name.
+Identify the payment gateway iframe.
+Fill in the cardholder name and verify its value.
+Fill in the card number and expiry fields.
+Locate the nested iframe inside its parent frame.
+Interact with the travel preference dropdown inside the nested iframe.
+Find the dynamically loaded complaint form and verify its success message after submission.
+
+
+https://www.playwrightautomation.com/practice.html#section-frame-counting
+
+
