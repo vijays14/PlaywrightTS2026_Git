@@ -13,8 +13,8 @@ test('Count frames on the page',async({page})=>{
 
     //printing each name and url of the frames
     for(const frame of allFrames){
-        console.log('Frame URL : ',frame.url);
-        console.log('Frame name : ',frame.name);
+        console.log('Frame URL : ',frame.url());
+        console.log('Frame name : ',frame.name());
         
     }
     
