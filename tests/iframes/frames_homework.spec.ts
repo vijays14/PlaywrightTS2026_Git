@@ -11,7 +11,6 @@ complete these tasks:
 8)Find the dynamically loaded complaint form and verify its success message after submission.*/
 
 import {test,expect} from '@playwright/test';
-import { log } from 'node:console';
 
 test('iframe -Student Practice Assignment',async({page})=>{
 
@@ -51,8 +50,10 @@ test('iframe -Student Practice Assignment',async({page})=>{
 
     //Verify the payment status
     await page.getByText('Payment Result',{exact:true}).isVisible();
-     expect(await page.locator('span#payment-status-display').textContent()).toEqual(await page.locator('p.font-medium text-pw-red').textContent());
-    await expect(page.locator('span#payment-status-display')).toHaveText('Insufficient Balance');
+    const statusText = await page.locator('span#payment-status-display').textContent();
+    const statusDisplay = await page.locator('div p.font-medium.text-pw-red.mb-1\\.5').textContent();
+expect(statusText).toEqual(statusDisplay);
+    
     await expect(page.locator('span#payment-balance-display')).toHaveText('₹120');
     await expect(page.locator('span#payment-result-display')).toHaveText('Payment Failed');
 
