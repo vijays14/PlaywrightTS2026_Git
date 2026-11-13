@@ -38,13 +38,12 @@ test('Multiple Window Handling',async({page,context})=>{
 
     //Bringing the original page to the front
     await allPages[0]?.bringToFront();
-
-
     //close the new page
     await allPages[1]?.close();
 
+    //Update the open pages
+    const openpages = context.pages();
     //counting the open page 
-    console.log("Printing open pages -",allPages.length);
-
+    console.log("Printing open pages -",openpages.length);
 
 })
