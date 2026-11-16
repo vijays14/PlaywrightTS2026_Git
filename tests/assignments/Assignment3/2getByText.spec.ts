@@ -11,7 +11,7 @@ page.getByRole('heading', { name: 'Registration Form' })
 */
 import{test,expect} from '@playwright/test';
 
-test('GetbyText - testcase',async({page}) => {
+test('Task2-GetbyText - testcase',async({page}) => {
 
     await page.goto('https://vinothqaacademy.com');
     

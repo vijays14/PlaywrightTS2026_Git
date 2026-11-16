@@ -10,7 +10,7 @@ await form.locator('input').first().fill('John');
 demonstrate at least two chained locators.
 */
 import {test,expect} from '@playwright/test';
-test('Locator Chaining',async({page})=>{
+test('Task6-Locator Chaining',async({page})=>{
     //Open the website
      await page.goto('https://vinothqaacademy.com/demo-site/');
     //accessing the demo site using hover function

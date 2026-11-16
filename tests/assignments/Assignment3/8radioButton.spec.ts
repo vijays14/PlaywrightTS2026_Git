@@ -10,7 +10,7 @@ await expect(femaleRadio).not.toBeChecked();
 */
 import{test,expect} from '@playwright/test';
 
-test('Radio button check',async({page})=>{
+test('Task8-Radio button check',async({page})=>{
 
     await page.goto("https://playwrightautomation.com/practice.html#section-radios");
 

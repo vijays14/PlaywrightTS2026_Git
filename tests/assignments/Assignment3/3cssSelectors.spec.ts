@@ -9,7 +9,7 @@ Attribute value
 Parent/child relationship
 */
 import {test,expect}from '@playwright/test';
-test("CSS Selectors TestCase",async({page}) =>{
+test("Task-3-CSS Selectors TestCase",async({page}) =>{
 
     await page.goto('https://vinothqaacademy.com');
 
