@@ -13,7 +13,7 @@ await expect(checkbox).not.toBeChecked();
 */
 import {test,expect} from '@playwright/test';
 
-test('Checkbox checked-toBeChecked-uncheck',async({page})=>{
+test('Task7-Checkbox checked-toBeChecked-uncheck',async({page})=>{
 
     await page.goto('https://playwrightautomation.com/practice.html#section-checkboxes');
 

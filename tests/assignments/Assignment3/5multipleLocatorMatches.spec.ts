@@ -15,7 +15,7 @@ Question: What is the difference between .first(), .last(), and .nth()?
 */
 import {test,expect} from '@playwright/test';
 
-test('Multiple Locator Matches-using first(), last() and nth()',async({page})=>{
+test('Task5-Multiple Locator Matches-using first(), last() and nth()',async({page})=>{
 
     await page.goto('https://vinothqaacademy.com/demo-site/');
     //accessing the demo site using hover function
