@@ -15,3 +15,15 @@ await page.mouse.up();
 understand :
 What is the difference between mouse.down() and mouse.up()?
 */
+import {test,expect} from '@playwright/test';
+test('Task 10 - Mouse Actions',async({page})=>{
+await page.goto('https://playwrightautomation.com/practice.html#section-mouse');
+
+await page.getByRole('heading',{name:'🖱️ Mouse Actions'}).scrollIntoViewIfNeeded();
+
+//right click
+await page.getByTestId('btn-context-target').click({button:"right"});
+await page.getByTestId('context-menu-delete').click();
+await expect(page.)
+
+})
