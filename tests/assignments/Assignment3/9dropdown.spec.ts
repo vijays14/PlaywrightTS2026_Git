@@ -30,6 +30,23 @@ test('Task 9 - Dropdown selection',async({page})=>{
     await expect(page.locator('select#country')).toHaveValue('australia');
 })
 test('Task 9 - Bootstrap Dropdown',async({page})=>{
-// Getting the Bootstarp dropdown menu
-    await page.getByTestId('bootstrap-dropdown-menu').
+// Getting the Bootstarp dropdown menu and pick the value
+    await page.locator('div.bd-select-trigger').click();
+    await page.getByRole('option', {name: 'Network Administrator'}).click();
+//assert the dropdown value is available the dropdown box
+    await page.locator('p.mt-2.text-sm.text-slate-600').isVisible();
+    await expect(page.getByTestId('bootstrap-selected-value')).toHaveText('Network Administrator');
+})
+test('Task 9 -Searchable Custom Dropdown',async({page})=>{
+    await expect(page.getByRole('heading', { name: 'Searchable Custom Dropdown' })).toBeInViewport();
+// Getting the Searchable Custom Dropdown
+    await page.getByPlaceholder('Type to search skills…').click()
+    const customDropdown = page.locator('ul.sd-menu');
+    await customDropdown.getByRole('option',{name:'Playwright TypeScript'}).click();
+    //Selecting the dropdown options using only the keyboard actions
+    await page.getByPlaceholder('Type to search skills…').fill('API Automation');
+    await page.getByPlaceholder('Type to search skills…').press('ArrowDown');
+    await page.getByPlaceholder('Type to search skills…').press('Enter');
+    await page.getByPlaceholder('Type to search skills…').press('Escape');
+    await expect(page.getByTestId('searchable-selected-value')).toContainText('Playwright TypeScript, API Automation');
 })
