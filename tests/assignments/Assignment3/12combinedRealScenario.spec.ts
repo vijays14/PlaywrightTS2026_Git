@@ -82,14 +82,14 @@ test('Task 12 - RealScenario - Combined actions', async ({ page }) => {
     await page.locator('div#react-select-4-placeholder').pressSequentially('Jaipur');
     await page.locator('input[id="react-select-4-input"]').press('ArrowDown');
     await page.locator('input[id="react-select-4-input"]').press('Enter');
-    await page.locator('div#react-select-4-placeholder').press('Tab');
-
+    
+    
     //submit the form
     await page.getByRole('button', { name: 'Submit' }).click();
 
-    // //Verify the Thanks note window
-    // await page.locator('div.modal-content').isVisible();
-    // await page.locator('div').filter({ hasText: 'Thanks for submitting the form' }).nth(3).isVisible();
-    // await page.getByRole('button', { name: 'Close' }).click();
+    //Verify the Thanks note window
+    await page.locator('div.modal-content').isVisible();
+    await page.locator('div').filter({ hasText: 'Thanks for submitting the form' }).nth(3).isVisible();
+    await page.getByRole('button', { name: 'Close' }).click();
 
 })
