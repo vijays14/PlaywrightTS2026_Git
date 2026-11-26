@@ -21,6 +21,7 @@ Using a registration/practice website:
     5.Button Assertion
 */
 import { test, expect } from '@playwright/test';
+import path from 'node:path';
 test('Task 12 - RealScenario - Combined actions', async ({ page }) => {
 
     await page.goto('https://demoqa.com/automation-practice-form');
@@ -66,22 +67,33 @@ test('Task 12 - RealScenario - Combined actions', async ({ page }) => {
     //pick the Hobby
     await page.getByText('Sports').check();
 
+    //Uploading a picture
+    const fileinput = page.locator('#uploadPicture');
+
+    const filePath = path.resolve('test-data/upload/photo234.png')
+
+    await fileinput.setInputFiles(filePath);
+
+    await expect(page.locator('#uploadPicture')).toHaveValue("C:\\fakepath\\photo234.png");
+    //C:\\fakepath\\photo234.png
+
     //Current Address
     await page.getByPlaceholder('Current Address').fill('456,Broad street,NY - 56782');
 
     //Choose the state from drop down
-    await page.locator('input[id="react-select-3-input"]').pressSequentially('Rajasthan');
-    await page.locator('input[id="react-select-3-input"]').press('ArrowDown');
-    await page.locator('input[id="react-select-3-input"]').click();
-    await expect(page.locator('input[id="react-select-3-input"]')).toHaveValue('Rajasthan');
-    await page.locator('input[id="react-select-3-input"]').press('Tab');
-    await page.locator('input[id="react-select-3-input"]').press('Tab');
-
+    await page.locator('#state').click();
+    await page.getByText('Rajasthan', { exact: true }).click();
+    //Verify the state is selected
+    await expect(page.locator('#state')).toContainText('Rajasthan');
+    await page.locator('#state').press('Tab');
+    
+   //stateCity-wrapper
+    
     //Choose the City from the list
     await expect(page.locator('div#react-select-4-placeholder')).toBeEnabled();
-    await page.locator('div#react-select-4-placeholder').pressSequentially('Jaipur');
-    await page.locator('input[id="react-select-4-input"]').press('ArrowDown');
-    await page.locator('input[id="react-select-4-input"]').press('Enter');
+    await page.locator('#city').click();
+    await page.getByText('Jaipur', { exact: true }).click();
+    await expect(page.locator('#city')).toContainText('Jaipur');
     
     
     //submit the form
