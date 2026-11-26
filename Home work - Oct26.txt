@@ -1,37 +1,11 @@
-Homework - OCT 28
+HW - Nov 25
 
-go to page https://www.qapractice.com/practice-forms
+Go to flipkart
+add one folder - component
+write a .ts file - for search bar, login,cart 
+for search bar page - write the locators
+use the search bar page in any of the pages like - fashion, mobile
 
-do the validation for all the application validation messages.
-
-===================================================
-
-Home work - NOV 05
-
-find the iframe and work on those elements and try to perform some actions on the iframe
-
-
-
-
-
-Student practice assignment
-Using the same Frames & Embedded Content practice page, 
-
-complete these tasks:
-Print the total number of frames on the page.
-Print each frame's URL and name.
-Identify the payment gateway iframe.
-Fill in the cardholder name and verify its value.
-Fill in the card number and expiry fields.
-Locate the nested iframe inside its parent frame.
-Interact with the travel preference dropdown inside the nested iframe.
-Find the dynamically loaded complaint form and verify its success message after submission.
-
-
-https://www.playwrightautomation.com/practice.html#section-frame-counting
-
-
-✓ Complaint Submitted Successfully
-Our support team will contact you within 24 hours.
+like open the fashion or mobile page and use that search bar page to find something on the fashion or mobile page
 
 
