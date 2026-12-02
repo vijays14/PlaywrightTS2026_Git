@@ -9,3 +9,13 @@ use the search bar page in any of the pages like - fashion, mobile
 like open the fashion or mobile page and use that search bar page to find something on the fashion or mobile page
 
 
+
+npx playwright test suites
+
+npx playwright test suites/smoke.spec.ts
+
+
+$env:ENV="qa"; npx playwright test
+
+to install the dotenv - npm install dotenv
+
