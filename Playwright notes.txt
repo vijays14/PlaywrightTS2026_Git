@@ -1,4 +1,14 @@
 /*
+Playwright config details
+Retries
+retries:process.env.CI? 2:0 - its a if else condition - if its CICD, retry 2 times, else if its local
+retry 0 times.
+we can write this retries as 
+retries : 2 (meaning, we say retry 2 times if it fails for the local code)
+
+*/
+
+/*
 File upload - 
 1. setInputFiles - options - Abort
 2. setInputFiles - can be used to upload more than 1 external file using absolute path
