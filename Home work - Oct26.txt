@@ -10,15 +10,12 @@ like open the fashion or mobile page and use that search bar page to find someth
 
 
 
-npx playwright test suites
-
-npx playwright test suites/smoke.spec.ts
 
 
-$env:ENV="qa"; npx playwright test
 
-to Run More than one tests using the command - use the following ( this will be helpful in Multiple worker testing)
-npx playwright test tests/employee-validation.spec.ts tests/locatorValidation.spec.ts tests/xpathvalidation.spec.ts
 
-to install the dotenv - npm install dotenv
+
+
+
+
 

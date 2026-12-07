@@ -7,6 +7,9 @@ we can write this retries as
 retries : 2 (meaning, we say retry 2 times if it fails for the local code)
 
 */
+/*
+To install the dotenv - npm install dotenv
+*/
 
 /*
 File upload - 
@@ -41,6 +44,12 @@ some important commands
 # Runs the end-to-end test
  npx playwright test
 
+# Runs multiple tests using the command -( this will be helpful in Multiple worker testing)
+npx playwright test tests/employee-validation.spec.ts tests/locatorValidation.spec.ts tests/xpathvalidation.spec.ts
+
+# Run using the Environment file
+$env:ENV="qa"; npx playwright test
+
 # Runs the tests only on Desktop Chrome
  npx playwright test --project=chromium
 
@@ -52,6 +61,12 @@ npx playwright test --debug
 
 # Runs the test in Headed mode
 npx playwright test --headed
+
+# Runs the TestSuites
+npx playwright test suites
+npx playwright test suites/smoke.spec.ts
+
+
 
 3)test.only is the property to run only one test in a test file which is having more tests
 
