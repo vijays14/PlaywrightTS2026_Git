@@ -10,6 +10,14 @@ retries : 2 (meaning, we say retry 2 times if it fails for the local code)
 /*
 To install the dotenv - npm install dotenv
 */
+/*
+The Order of handling an alert or prompt event on a webpage is as follows
+The Correct Order of Operations:
+Step 1 (Listen): You tell Playwright, "Be on standby for a dialog event."
+Step 2 (Trigger): You click the button to make the dialog appear.
+Step 3 (Catch & Handle): Playwright intercepts the dialog the moment it spawns 
+because it was already listening, accepts or dismisses it, and lets your test continue smoothly.
+*/
 
 /*
 File upload - 
