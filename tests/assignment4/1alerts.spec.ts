@@ -96,18 +96,23 @@ page.once('dialog',async prompt =>{
 //Handle the delayed alert
 await expect(page.getByText('On button click, alert will appear after 5 seconds')).toBeVisible();
 
-page.once('dialog',async delayedAlert =>{
+await page.locator('#timerAlertButton').click();
 
-    console.log('Alert Message:',delayedAlert.message());
-    expect(delayedAlert.message()).toBe("This alert appeared after 5 seconds");
-    console.log('Alert Type:',delayedAlert.type());
-   expect(delayedAlert.type()).toBe("alert");
+//As the dialog box takes few secs to load, the dialog should be called using waitForEvent()
+const delayedAlert = await page.waitForEvent('dialog')
 
-   //Alert accepting
+    
+    //Checking the Alert message and validate its as given below
+    console.log('Alert Message:', delayedAlert.message());
+    expect(delayedAlert.message()).toBe('This alert appeared after 5 seconds');
+
+    //Checking the Alert type and validating its an Alert
+    console.log('Alert Type:', delayedAlert.type());
+    expect(delayedAlert.type()).toBe('alert');
+    //Accepting the dialog by accepting it
     await delayedAlert.accept();
-}) 
- //Click the timerAlert button
-    await page.locator('#timerAlertButton').click();
+
+    
 
 
 })
