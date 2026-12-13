@@ -17,5 +17,10 @@ like open the fashion or mobile page and use that search bar page to find someth
 
 
 
+await new Promise(resolve =>setTimeout(resolve,5000));
 
-
+"env": {
+        "NODE_ENV": "test",
+        "BASE_URL": "https://demoqa.com",
+        "PWDEBUG": "0"
+      },

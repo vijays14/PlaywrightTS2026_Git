@@ -61,6 +61,11 @@ Pass@123
 3) need to follow a naming convention of spec.js or test.js in playwright for the test files for the Playwright to identify
 
 some important commands
+# to open the trace file
+npx playwright show-trace trace.zip
+
+or use the following Website
+http://trace.playwright.dev
 
 # Runs the end-to-end test
  npx playwright test
