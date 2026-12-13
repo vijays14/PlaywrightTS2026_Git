@@ -6,6 +6,19 @@ retry 0 times.
 we can write this retries as 
 retries : 2 (meaning, we say retry 2 times if it fails for the local code)
 
+trace
+=====
+off
+on
+on-first-retry - gets trace on First Retry
+retain-on-failure - retain the failed tests and ignore the success tests
+retain-on-failure-and-retries
+retain-on-first-failure
+retry-with-trace
+
+
+
+
 */
 /*
 To install the dotenv - npm install dotenv
@@ -48,6 +61,11 @@ Pass@123
 3) need to follow a naming convention of spec.js or test.js in playwright for the test files for the Playwright to identify
 
 some important commands
+# to open the trace file
+npx playwright show-trace trace.zip
+
+or use the following Website
+http://trace.playwright.dev
 
 # Runs the end-to-end test
  npx playwright test
