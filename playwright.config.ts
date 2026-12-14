@@ -11,6 +11,10 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
+
+//to Generate new folder for every execution
+const runId = new Date().toISOString().replace(/[:.]/g,'-');
+
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
@@ -26,7 +30,20 @@ export default defineConfig({
  // ...(process.env.WORKERS ? { workers: parseInt(process.env.WORKERS, 10) } : {}),
 
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  //Create a new folder for every execution
+
+  outputDir:`test-results/${runId}`,
+
+  reporter: [
+    ['list'],
+   [ 'html',
+    {
+  outputFolder:`playwright-report/${runId}`,
+  open:'never'
+
+    },
+  ]
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
@@ -34,7 +51,10 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-    headless:false
+    headless:false,
+    //screenshot:'on',
+    //video: 'on',
+
   },
 
   /* Configure projects for major browsers */
