@@ -30,7 +30,7 @@ test('Static Web Tables',async({page})=>{
     const tab1Rows = table1.locator('tbody tr');
     console.log('Total no of Rows in Table1:',await tab1Rows.count());
 
-    //Retrieve the names of all employees from the table
+    //Retrieve the names of all employees from the table1
 await table1.locator('th.header')
 
 

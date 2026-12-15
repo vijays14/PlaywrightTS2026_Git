@@ -36,13 +36,11 @@ export default defineConfig({
 
   reporter: [
     ['list'],
-   [ 'html',
-    {
-  outputFolder:`playwright-report/${runId}`,
-  open:'never'
+   [ 'html', {outputFolder:`playwright-report/${runId}`, open:'never'},],
+  ['json',{outputFile:'playwright-report/test-results.json'}],
+  ['junit',{outputFile:'playwright-report/test-results.xml'}],
+  ['blob',{outputDir:'playwright-report/blob-output'}],
 
-    },
-  ]
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
