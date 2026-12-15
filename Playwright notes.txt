@@ -1,3 +1,10 @@
+/* Playwright Config 
+reporter - Reports can be html, list or line 
+The Report can be simply html or html, list and line
+reporter can be 
+
+*/
+
 /*
 Playwright config details
 Retries
