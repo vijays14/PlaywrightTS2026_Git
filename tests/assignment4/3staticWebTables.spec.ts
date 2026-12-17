@@ -16,23 +16,45 @@ import{test,expect} from '@playwright/test'
 
 test('Static Web Tables',async({page})=>{
 
-    //Navigate to the website with Static tables
+    //1.Navigate to the website with Static tables
     await page.goto('https://the-internet.herokuapp.com/tables')
 
-    //Locate the first table using a CSS locator
+    //2.Locate the first table using a CSS locator
     const table1 = page.locator('#table1');
 
-    //Counting all the Table Header in Table 1
-    const tab1Header = table1.locator('th.header');
-    console.log("Total Number of Columns in Table1 : ", await tab1Header.count());
+    //3.Counting all the Table Header in Table 1
+    const tableHeader = table1.locator('th.header');
+    console.log("Total Number of Columns in Table1 : ", await tableHeader.count());
     
     //count all the rows in Table1
-    const tab1Rows = table1.locator('tbody tr');
-    console.log('Total no of Rows in Table1:',await tab1Rows.count());
+    const tableRows = table1.locator('tbody tr');
+    console.log('Total no of Rows in Table1:',await tableRows.count());
 
-    //Retrieve the names of all employees from the table1
-console.log (await table1.locator('th.header').allTextContents());
+    //4.Retrieve the names of all employees from the table1
+    const rowsCount = await tableRows.count();
+    
+    for(let i = 0 ; i <rowsCount;i++){
 
+        const cells = tableRows.nth(i).locator('td');
+        const lastName = (await cells.nth(0).textContent())?.trim();
+        const firstName = (await cells.nth(1).textContent())?.trim();
+        console.log('Employee Names from Table1 :',`${firstName} ${lastName}`);
+    }
 
+    const Employees = await tableRows.evaluateAll((rows)=>
+        rows.map((row) =>{
+            const cell = row.querySelectorAll('td');
+            return{
+             lastname : cell[0]?.textContent.trim(),
+             firstname : cell[1]?.textContent.trim(),
 
+            };
+
+        }
+        
+    )
+ )
+console.log(Employees);
+
+//5. Retrieve the email address of a specific employee.
 })
