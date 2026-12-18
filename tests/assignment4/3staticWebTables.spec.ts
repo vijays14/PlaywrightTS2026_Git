@@ -57,4 +57,14 @@ test('Static Web Tables',async({page})=>{
 console.log(Employees);
 
 //5. Retrieve the email address of a specific employee.
-})
+//Getting all the email ids
+const allEmailIDs = await tableRows.evaluateAll((emailRows)=>
+emailRows.map((erow) =>
+{
+const emails = erow.querySelectorAll('td');
+return{
+    emaild:emails[2]?.textContent.trim()
+}
+}
+)
+)})
