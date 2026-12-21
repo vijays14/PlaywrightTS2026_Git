@@ -21,5 +21,17 @@ test('Validate GET API response',async({request})=>{
     expect(responseBody.address.city).toBe('Roscoeview');
 
     console.log(responseBody);
+    //Other validations
+    expect(responseBody.id).toBe(5);
+    expect(responseBody.email).toContain('@');
+    expect(responseBody).toHaveProperty('address.geo');
+    expect(responseBody).toMatchObject({
+        "company": {
+        "name": "Keebler LLC",
+        "catchPhrase": "User-centric fault-tolerant solution",
+        "bs": "revolutionize end-to-end systems"
+    }})
+
+   // console.log(await response.body())
 
 })
