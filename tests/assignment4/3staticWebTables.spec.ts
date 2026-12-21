@@ -61,7 +61,8 @@ console.log(Employees);
 const allEmailIDs = await tableRows.evaluateAll((emailRows)=>
 emailRows.map((erow) =>
 {
-const emails = erow.querySelectorAll('td');
+const emails = erow.querySelector('td')?.matches
+//erow.querySelectorAll('td');
 return{
     emaild:emails[2]?.textContent.trim()
 }
