@@ -32,14 +32,15 @@ test('Static Web Tables',async({page})=>{
 
     //4.Retrieve the names of all employees from the table1
     const rowsCount = await tableRows.count();
-    
+    let cells;
     for(let i = 0 ; i <rowsCount;i++){
 
-        const cells = tableRows.nth(i).locator('td');
+         cells = tableRows.nth(i).locator('td');
         const lastName = (await cells.nth(0).textContent())?.trim();
         const firstName = (await cells.nth(1).textContent())?.trim();
         console.log('Employee Names from Table1 :',`${firstName} ${lastName}`);
     }
+    console.log(await cells?.textContent())
 
     const Employees = await tableRows.evaluateAll((rows)=>
         rows.map((row) =>{
@@ -57,15 +58,8 @@ test('Static Web Tables',async({page})=>{
 console.log(Employees);
 
 //5. Retrieve the email address of a specific employee.
-//Getting all the email ids
-const allEmailIDs = await tableRows.evaluateAll((emailRows)=>
-emailRows.map((erow) =>
-{
-const emails = erow.querySelector('td')?.matches
-//erow.querySelectorAll('td');
-return{
-    emaild:emails[2]?.textContent.trim()
-}
+
+
+
 }
 )
-)})
