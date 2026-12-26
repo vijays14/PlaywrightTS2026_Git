@@ -1,4 +1,4 @@
-HW - Nov 25
+Practic- Nov 25
 
 Go to flipkart
 add one folder - component
@@ -7,13 +7,6 @@ for search bar page - write the locators
 use the search bar page in any of the pages like - fashion, mobile
 
 like open the fashion or mobile page and use that search bar page to find something on the fashion or mobile page
-
-
-
-
-
-
-
 
 
 
