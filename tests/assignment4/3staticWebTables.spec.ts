@@ -59,11 +59,10 @@ console.log(Employees);
 
 //5. Retrieve the email address of a specific employee.
 //Go to the specific employee first name
-
 const empRow = tableRows.filter({has: page.locator('td').nth(1).getByText('Tim',{exact:true})});
-
-console.log(empRow);
+//finding the email id of the employee based on the name
 const empEmail = await empRow.locator('td').nth(2).textContent();
 console.log(empEmail?.trim());
 }
 )
+//6. Locate the row belonging to a specified employee and print all its cell values.
