@@ -62,7 +62,21 @@ console.log(Employees);
 const empRow = tableRows.filter({has: page.locator('td').nth(1).getByText('Tim',{exact:true})});
 //finding the email id of the employee based on the name
 const empEmail = await empRow.locator('td').nth(2).textContent();
-console.log(empEmail?.trim());
+console.log("Email of the Employee given : ",empEmail?.trim());
+
+
+//6. Locate the row belonging to a specified employee and print all its cell values.
+//Go to specific employee
+const employeeRow = (await tableRows.filter({has:page.locator('td',{hasText:'Doe'})}).allTextContents()).map((text)=>text.trim());
+
+for (let i = 0; i < employeeRow.length; i++) {
+  // Skip the Edit/Delete column
+  if (employeeRow[i]?.includes('edit') ||employeeRow[i]?.includes('delete')){
+    
+    continue;
+  }
+  console.log('Details of the Employee:', employeeRow[i]);
+
+}
 }
 )
-//6. Locate the row belonging to a specified employee and print all its cell values.
