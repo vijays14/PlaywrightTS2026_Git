@@ -98,18 +98,18 @@ for(let i=0 ; i <rowsCount ; i++){
 for(let i=0 ; i <rowsCount ; i++){
     const rows = tableRows.nth(i);
     const empName = await rows.locator('td').nth(1).textContent();
-    console.log(empName);
-
     if(empName === 'Jason'){
 
-        const empEmailID = await rows.locator('td').textContent();
+        const empEmailID = await rows.locator('td').nth(2).textContent();
 
-        console.log(`Details of Employee ${empName} : `,empRow?.trim());
+        console.log(`Details of Employee ${empName} : `,empEmailID?.trim());
 
         break;
 
     }
 }
+
+//8. Identify the employee with the highest due amount.
 
 }
 )
