@@ -59,24 +59,57 @@ console.log(Employees);
 
 //5. Retrieve the email address of a specific employee.
 //Go to the specific employee first name
-const empRow = tableRows.filter({has: page.locator('td').nth(1).getByText('Tim',{exact:true})});
-//finding the email id of the employee based on the name
-const empEmail = await empRow.locator('td').nth(2).textContent();
-console.log("Email of the Employee given : ",empEmail?.trim());
+for(let i=0 ; i <rowsCount ; i++){
+    const rows = tableRows.nth(i);
+    const empName = await rows.locator('td').nth(1).textContent();
+    console.log(empName);
 
+    if(empName === 'Frank'){
+
+        const empEmail = await rows.locator('td').nth(2).textContent();
+
+        console.log(`Email of the Employee ${empName} : `,empEmail?.trim());
+
+        break;
+
+    }
+}
 
 //6. Locate the row belonging to a specified employee and print all its cell values.
 //Go to specific employee
-const employeeRow = (await tableRows.filter({has:page.locator('td',{hasText:'Doe'})}).allTextContents()).map((text)=>text.trim());
 
-for (let i = 0; i < employeeRow.length; i++) {
-  // Skip the Edit/Delete column
-  if (employeeRow[i]?.includes('edit') ||employeeRow[i]?.includes('delete')){
-    
-    continue;
-  }
-  console.log('Details of the Employee:', employeeRow[i]);
+for(let i=0 ; i <rowsCount ; i++){
+    const rows = tableRows.nth(i);
+    const empName = await rows.locator('td').nth(1).textContent();
+    console.log(empName);
 
+    if(empName === 'Jason'){
+
+        const empRow = await rows.textContent();
+
+        console.log(`Details of Employee ${empName} : `,empRow?.trim());
+
+        break;
+
+    }
 }
+
+//7.Verify the email address of a selected employee
+for(let i=0 ; i <rowsCount ; i++){
+    const rows = tableRows.nth(i);
+    const empName = await rows.locator('td').nth(1).textContent();
+    console.log(empName);
+
+    if(empName === 'Jason'){
+
+        const empEmailID = await rows.locator('td').textContent();
+
+        console.log(`Details of Employee ${empName} : `,empRow?.trim());
+
+        break;
+
+    }
+}
+
 }
 )
