@@ -19,10 +19,21 @@ import{test,expect}from'@playwright/test';
 test('Date Picker Handling',async({page})=>{
 
     //1. Open the practice page and locate the date picker section.
-    await page.goto('https://www.playwrightautomation.com/practice.html#section-calendars');
+    await page.goto('https://www.playwrightautomation.com/practice.html#section-datepicker-native');
 
    // 2. Inspect the DOM to identify whether the date picker is a standard HTML date input or a custom calendar.
    //Standard HTML date picker  will have tag <input type='date'
+   //Custom calendar will have the input tag with type text <input type='text'
 
+   //identifying the standard HTML Date input
+   const ppIssuedDt = page.locator('.dp-native-issued');
+
+   await expect(ppIssuedDt).toHaveJSProperty('tagName','input');
+  await expect(ppIssuedDt).toHaveAttribute('type','date');
+
+   //Identifying the Custom Calender - by verifying the input type as text
+   const datePicker = page.getByTestId('dp-arrow-input');
+   await expect(datePicker).toHaveJSProperty('tagName','INPUT');
+   await expect(datePicker).toHaveAttribute('type','text');
 
 })
