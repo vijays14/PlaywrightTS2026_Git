@@ -19,9 +19,10 @@ import{test,expect}from'@playwright/test';
 test('Date Picker Handling',async({page})=>{
 
     //1. Open the practice page and locate the date picker section.
-    await page.goto('https://www.playwrightautomation.com/practice.html#section-datepicker-native');
+    await page.goto('https://www.playwrightautomation.com/practice.html#section-calendars');
 
    // 2. Inspect the DOM to identify whether the date picker is a standard HTML date input or a custom calendar.
-   
+   //Standard HTML date picker  will have tag <input type='date'
+
 
 })
