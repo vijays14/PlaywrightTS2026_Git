@@ -114,31 +114,24 @@ test('Static Web Tables', async ({ page }) => {
 
     //8. Identify the employee with the highest due amount.
     let maxDue = 0;
+    let maxDueEmp = '';
+    const headers = (await tableHeader.allTextContents()).map((h) => h.trim());
+    const dueIndex = headers.indexOf('Due');
+    const firstNameIndex = headers.indexOf('First Name');
 
+    console.log('Due index:', dueIndex);
 
-    //Find the Due Column Index
-    const dueIndex = (await tableHeader.allTextContents()).indexOf('Due');
-    console.log(dueIndex);
-    //Find all dues
-for(let n = 0; n <rowsCount;n++){
-    const cell = (await tableRows.nth(n).locator('td').allTextContents()).map((h)=>h.trim());
+    for (let n = 0; n < rowsCount; n++) {
+        const cell = (await tableRows.nth(n).locator('td').allTextContents()).map((h) => h.trim());
+        const dues_no_$ = Number(cell[dueIndex]?.replace('$', ''));
 
-    const dues_no_$ = Number(cell[dueIndex]?.replace('$',''));
-
-    console.log(dues_no_$);
-    // find only max due
-    if(dues_no_$ > maxDue){
-maxDue = dues_no_$;
-
+        if (dues_no_$ > maxDue) {
+            maxDue = dues_no_$;
+            maxDueEmp = cell[firstNameIndex] ?? '';
+        }
     }
-
-    //Finding the Employee with maxDue
-
-    const dueEmp = await tableRows.nth((await tableHeader.allInnerTexts()).indexOf('First Name')).textContent();
-    
-}
-console.log("Max due value is : ",maxDue)
-
+    console.log('Max due value is : ', maxDue);
+    console.log('Employee with max due : ', maxDueEmp);
 
 }
 )
