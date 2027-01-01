@@ -28,12 +28,14 @@ test('Date Picker Handling',async({page})=>{
    //identifying the standard HTML Date input
    const ppIssuedDt = page.locator('.dp-native-issued');
 
-   await expect(ppIssuedDt).toHaveJSProperty('tagName','input');
-  await expect(ppIssuedDt).toHaveAttribute('type','date');
+   await expect(ppIssuedDt).toHaveJSProperty('tagName','INPUT');
+  await expect(ppIssuedDt).toHaveJSProperty('type','date');
 
    //Identifying the Custom Calender - by verifying the input type as text
    const datePicker = page.getByTestId('dp-arrow-input');
    await expect(datePicker).toHaveJSProperty('tagName','INPUT');
-   await expect(datePicker).toHaveAttribute('type','text');
+   await expect(datePicker).toHaveJSProperty('type','text');
+
+
 
 })

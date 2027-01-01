@@ -4,9 +4,7 @@ test('Select a date from the custom datepicker', async ({ page }) => {
   await page.goto(
     'https://www.playwrightautomation.com/practice.html#section-calendars'
   );
-
-  // TODO: Replace this with the actual input locator
-  // that opens the dp-arrow-popup calendar.
+  // TODO: Replace this with the actual input locator  that opens the dp-arrow-popup calendar.
   const dateInput = page.getByTestId('dp-arrow-input');
 
   await dateInput.click();
